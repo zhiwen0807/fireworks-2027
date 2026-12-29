@@ -1,0 +1,240 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>送你一场烟花 · 2027 新年快乐</title><meta name="description" content="有一封写给你的新年信，等你拆开。">
+<style>
+*{box-sizing:border-box}body{margin:0;background:#070d24;color:#ffedcb;text-align:center;font-family:"Songti SC","STSong","SimSun",serif}
+canvas{position:fixed;inset:0;width:100%;height:100%}
+main{position:relative;display:flex;min-height:100svh;flex-direction:column;justify-content:center;align-items:center;padding:80px 0 14svh;pointer-events:none;text-shadow:0 3px 16px #080918}
+header,footer{position:absolute;font: .85rem Georgia,serif;letter-spacing:.25em}header{top:6svh;display:flex;align-items:center;gap:15px}header:before,header:after{content:"";width:48px;height:1px;background:linear-gradient(90deg,transparent,#fcd6a2)}header:after{transform:rotate(180deg)}
+footer{bottom:5svh;font-family:inherit;letter-spacing:.16em}
+.year{font:clamp(84px,min(24vw,21svh),200px)/1 'Times New Roman',serif;letter-spacing:-.035em;color:transparent;background:linear-gradient(#fff4ce 24%,#e9aa58 68%,#fff3c5 90%);background-clip:text;text-shadow:none;filter:drop-shadow(0 0 16px #fdac452e)}
+h1{font-size:clamp(32px,6svh,64px);letter-spacing:.36em;padding-left:.36em;margin:1.6svh 0 2.8svh;font-weight:500}
+p{font-size:clamp(16px,2.2svh,21px);letter-spacing:.1em;line-height:2;margin:0;color:#fff5e4}
+button{cursor:pointer;pointer-events:auto;font:inherit;font-size:1rem;letter-spacing:.16em;display:inline-flex;justify-content:center;align-items:center;gap:12px;padding:15px 30px;border-radius:40px;border:1px solid #fff4c9;background:linear-gradient(115deg,#ffe7b5,#ffcf8b);color:#532811;box-shadow:0 0 28px #ffaf5440;transition:.3s}
+button:hover{transform:translateY(-2px);box-shadow:0 0 32px #ffaf5488}#openLetter{margin-top:5svh}
+dialog{background:#fff4de;color:#583322;padding:36px 18px;width:min(92%,440px);border:6px double #bc905c;border-radius:8px}dialog::backdrop{background:#03091caa;backdrop-filter:blur(5px)}
+dialog p{color:inherit;font-size:1rem;letter-spacing:.04em;line-height:2;margin:18px auto}dialog b{font:italic 22px Georgia;color:#a4552b}dialog h2{font-weight:500;letter-spacing:.12em}dialog button{background:#8e3827;color:#fff7e6;padding:12px 22px}
+@media(prefers-reduced-motion:no-preference){dialog[open]{animation:rise .6s ease-out}@keyframes rise{from{opacity:0;transform:translateY(24px)}}}
+
+[hidden]{display:none!important}
+#intro{display:flex;flex-direction:column;align-items:center;gap:3.6svh}
+#intro h1{margin:0;font-size:clamp(28px,min(7.7vw,6svh),60px);letter-spacing:.09em;padding:0}
+#intro p{font-size:clamp(16px,2.3svh,22px);letter-spacing:.24em}
+.mail{width:clamp(130px,min(49vw,33svh),288px);filter:drop-shadow(0 14px 20px #08091b88);transform:rotate(-6deg)}
+#start{min-width:198px}
+#count{font:clamp(112px,27svh,280px)/1 Georgia;color:#ffe7ae;text-shadow:0 0 35px #ffb64788}
+#skip,#again{background:#080e2566;padding:8px 14px;color:#ffebc9;border-color:#ffdd994f;font-size:.875rem;box-shadow:none}
+#skip{position:absolute;bottom:7svh}
+#again{position:absolute;right:3vw;top:4svh}
+#letters{height:4em;display:grid;place-content:center}
+#letters span{display:block}
+@media(max-width:580px){#again{top:auto;bottom:10svh}footer{bottom:4svh}}
+@media(prefers-reduced-motion:no-preference){.mail{animation:float 4s ease-in-out infinite}@keyframes float{50%{transform:translateY(-9px) rotate(-3deg)}}}
+dialog{padding:24px clamp(8px,3vw,18px);max-height:92svh;overflow-y:auto}
+dialog p{line-height:1.8;margin:14px auto;letter-spacing:.02em;text-wrap:balance}
+dialog strong{color:#983821}
+@media(max-width:360px){dialog{width:96%}dialog p{letter-spacing:0}dialog h2{font-size:1.25rem}}
+</style>
+<canvas aria-hidden="true"></canvas>
+<main><header>2026 ✦ 2027</header>
+
+<section id="intro">
+<svg aria-hidden="true" class="mail" viewBox="0 0 300 205">
+<defs>
+<linearGradient id="red" x2=".8" y2="1"><stop stop-color="#f36a4c"/><stop offset="1" stop-color="#991329"/></linearGradient>
+<linearGradient id="wax" x2=".5" y2="1"><stop stop-color="#ffefb5"/><stop offset=".5" stop-color="#d48732"/><stop offset="1" stop-color="#ffcc75"/></linearGradient>
+</defs>
+<g stroke="#ffc880" stroke-width="1.5">
+<rect x="5" y="9" width="290" height="187" rx="10" fill="url(#red)"/>
+<path fill="url(#red)" d="M7 191L150 78 293 191Q293 196 285 196H15Q7 196 7 191Z"/>
+<path d="M6 18Q6 9 15 9H285Q295 9 294 18L162 119Q150 127 138 119Z" fill="url(#red)"/>
+<rect x="12" y="16" width="276" height="173" rx="5" fill="none" opacity=".55"/>
+<circle cx="150" cy="106" r="28" fill="url(#wax)"/><circle cx="150" cy="106" r="23" stroke="#b3622c" fill="none"/>
+</g>
+<path fill="#9b3621" d="M150 88Q152 104 166 106Q152 108 150 124Q148 108 134 106Q148 104 150 88"/>
+<text x="150" y="53" text-anchor="middle" fill="#ffe2af" font-size="15" letter-spacing="4">FOR YOU</text></svg>
+<div><p>亲爱的朋友</p><h1>有一份跨年惊喜给你</h1></div>
+<button id="start">✧　开启惊喜　✧</button></section>
+<div id="count" hidden></div><button id="skip" hidden>跳过</button>
+<section id="finale" hidden><div class="year">2027</div><h1>新年快乐</h1>
+<p id="letters" aria-live="polite"></p>
+<button id="openLetter"><svg width="23" height="19" viewBox="0 0 24 20" fill="none" stroke="currentColor" stroke-width="1.4"><rect x="1" y="2" width="22" height="16" rx="2"/><path d="M2 4l10 8 10-8M2 17l7-7m6 0 7 7"/></svg>拆开新年信</button>
+<button id="again">重播</button></section><footer hidden>✧　轻触夜空，放一朵烟花　✧</footer></main>
+<dialog><b>January 1, 2027</b><h2>亲爱的朋友，展信好</h2>
+<p>如果此刻你正在看这场烟花，<br>那么，这束烟花便是为你而放的。</p>
+<p>世界很大，时间很快，<br>能在某一段时光里与你相遇，<br>是一件很幸运的事情。</p>
+<p>愿这一年的最后一场烟花，<br>带走你所有的不开心。</p>
+<p>愿新一年的第一缕风，<br>带给你意想不到的惊喜。</p>
+<p>故事未完，来日方长。</p>
+<p><strong>2027，愿我们都如愿以偿。</strong></p>
+<button id="closeLetter">一起放烟花 ✧</button></dialog>
+<script>
+/*
+Copyright © 2022 NianBroken. All rights reserved.
+Github：https://github.com/NianBroken/Firework_Simulator
+Gitee：https://gitee.com/nianbroken/Firework_Simulator
+本项目采用 Apache-2.0 许可证
+简而言之，你可以自由使用、修改和分享本项目的代码，但前提是在其衍生作品中必须保留原始许可证和版权信息，并且必须以相同的许可证发布所有修改过的代码。
+*/
+// Modified for the 2027 greeting. Adapted shell colors, trajectory rendering and launch sequence.
+// Apache-2.0, see LICENSE.txt
+const COLOR={Gold:0,White:4},INVISIBLE=-1,PI_2=Math.PI*2
+function randomColor(){return Math.floor(Math.random()*4)}
+function makePistilColor(c){return c===0?4:0}
+const ringShell = (size = 1) => {
+	const color = randomColor();
+	const pistil = Math.random() < 0.75;
+	return {
+		shellSize: size,
+		ring: true,
+		color,
+		spreadSize: 300 + size * 100,
+		starLife: 900 + size * 200,
+		starCount: 2.2 * PI_2 * (size + 1),
+		pistil,
+		pistilColor: makePistilColor(color),
+		glitter: pistil ? "" : "light",
+		glitterColor: color === COLOR.Gold ? COLOR.Gold : COLOR.White,
+		streamers: Math.random() < 0.3,
+	};
+};
+
+const willowShell = (size = 1) => ({
+	shellSize: size,
+	spreadSize: 300 + size * 100,
+	starDensity: 0.6,
+	starLife: 3000 + size * 300,
+	glitter: "willow",
+	glitterColor: COLOR.Gold,
+	color: INVISIBLE,
+});
+
+
+
+const c=document.querySelector('canvas'),g=c.getContext('2d'),sky=document.createElement('canvas'),s=sky.getContext('2d'),letter=document.querySelector('dialog'),quiet=matchMedia('(prefers-reduced-motion: reduce)').matches
+let w,h,d,base,bursts=[],stars=[],rand=Math.random,tau=Math.PI*2
+function light(ctx,x,y,r,color){let a=ctx.createRadialGradient(x,y,0,x,y,r);a.addColorStop(0,color);a.addColorStop(1,'transparent');ctx.fillStyle=a;ctx.fillRect(x-r,y-r,2*r,2*r)}
+function resize(){
+ w=innerWidth;h=innerHeight;d=Math.min(2,devicePixelRatio);base=.81*h
+ for(let a of [c,sky]){a.width=w*d;a.height=h*d;a.getContext('2d').scale(d,d)}
+ let grad=s.createLinearGradient(0,0,0,h)
+ ;['#05091c','#111942','#253461','#8a5360','#fd9b63','#402f51','#071024'].forEach((v,i)=>grad.addColorStop([0,.36,.61,.75,.81,.82,1][i],v))
+ s.fillStyle=grad;s.fillRect(0,0,w,h)
+ stars=[]
+ for(let i=0;i<w*h/620;i++){let x=rand()*w,y=rand()*base,r=rand()**4*1.6+.3;s.fillStyle='rgba(255,230,182,'+rand()+')';s.fillRect(x,y,r,r);if(r>1.55)stars.push([x,y])}
+ for(let k=0;k<4;k++){
+ s.beginPath();s.moveTo(0,base);let z=0
+ for(let x=0;x<=w+2;x+=2){z=z*.94+rand()*3-1.5;s.lineTo(x,base-h*(.025+.12*Math.abs(x/w-.5)*2+.022*Math.sin(x/56+k*2)+.01*Math.sin(x/21+k)-k*.019)+z)}
+ s.lineTo(w,base);s.fillStyle=['#563954','#382841','#211e3b','#10162d'][k];s.fill()}
+ for(let i=0;i<w*.55;i++){let x=rand()*w,y=base-rand()*9;light(s,x,y,6,'#ff872c94');s.fillStyle='#ffe29b';s.fillRect(x,y,rand()*3,1.5)}
+ for(let i=0;i<w*4;i++){let q=rand(),x=rand()*w;s.fillStyle='rgba(255,180,98,'+rand()*(1-q)**3*(.15+.55*Math.cos(x/50)**6)+')';s.fillRect(x,base+q*h*.19,rand()*18+1,.5+rand())}
+ bursts=[];let r=Math.min(w*.24,h*.292)
+ bloom(.135*w,.3*h,r,0,1100);bloom(.865*w,.212*h,r*.84,1,830);bloom(.93*w,.55*h,r*.6,0,1300);bloom(.045*w,.59*h,r*.48,2,900)
+ draw(performance.now())
+}
+const colors=['255,190,92','255,128,110','159,202,255','255,170,197','255,239,201']
+function bloom(x,y,r,k,age=0){
+ 
+ const type=age?0:rand(),shell=type>.74?ringShell(3):type>.49?willowShell(2):null
+ let ring=shell?.ring,willow=shell?.glitter==='willow'
+ if(shell)k=ring?shell.color:shell.glitterColor
+ let num=ring?Math.round(shell.starCount*2):willow?Math.ceil(shell.starDensity*160):130
+ let rays=Array.from({length:num},(_,i)=>{let a=tau*(i+rand())/num,l=ring?r*(i%2||!shell.pistil?1:.42):r*(.24+.76*Math.sqrt(rand()));return [Math.sin(a)*l,Math.cos(a)*l,rand(),rand()]})
+ bursts.push({x,y,r,k,rays,ring,willow,life:shell?shell.starLife*(ring?1.6:1):3400,start:performance.now()-age});if(bursts.length>10)bursts.shift()
+}
+function draw(now){
+ g.drawImage(sky,0,0,w,h);g.globalCompositeOperation='lighter'
+ for(let [x,y] of stars)light(g,x,y,3+2*Math.sin(now/600+x),'#ffd67888')
+ bursts=bursts.filter(b=>now-b.start<b.life)
+ for(let {x,y,r,k,rays,start,life,ring,willow} of bursts){
+ let t=(now-start)/1000,col=colors[k],a=Math.max(0,1-t*1000/life),p=1-Math.exp(-2.1*t)
+ g.globalAlpha=a;light(g,x,y,r*.98,'rgba('+col+',.22)');light(g,x,y,r*.19,'rgba('+col+',.5)')
+ for(let [u,v,j,f] of rays){
+ let l=ring?.035:p*(.12+.48*j)*Math.exp(-.65*t),fall=r*(willow?.135:ring?.025:.061)*t*t
+ g.strokeStyle='rgb('+col+')';g.lineWidth=.5+f
+ for(let i=0;i<(ring?3:7);i++){
+ let m=p-l*i/9,n=m-l*(.45+f*.55)/9
+ g.globalAlpha=a*(1-i/9)*(.6+.4*Math.sin(t*14+f*50+i))
+ g.beginPath();g.moveTo(x+u*m,y+v*m+fall*m*m);g.lineTo(x+u*n,y+v*n+fall*n*n);g.stroke()}
+ g.globalAlpha=a;g.fillStyle='#ffdfa0';g.fillRect(x+u*p,y+v*p+fall*p*p,1+j,1+j)
+ }
+ g.globalAlpha=1}
+ g.globalCompositeOperation="source-over";show(now)
+}
+const $=id=>document.getElementById(id),intro=$('intro'),count=$('count'),finale=$('finale'),skip=$('skip'),footer=document.querySelector('footer'),year=document.querySelector('.year'),words=$('letters')
+let phase=0,epoch=0,points=[],stage=-1,timers=[]
+const wishes=['愿你忙的时候，有人惦记。','闲下来的时候，有人陪你看烟花。','愿那些说了很久的「改天」，<br>都在今年变成「就今天吧」。','很高兴，这一年有你。<br>新的一年，我们也要常见面呀。']
+function fade(el){if(!quiet)el.animate([{opacity:0,transform:'translateY(8px)'},{opacity:1,transform:'translateY(0)'}],{duration:540})}
+// Adapted from NianBroken's seqTriple in shells.js. Use local canvas coordinates and timers.
+function seqTriple(){
+ const baseSize=Math.min(.34*w,.32*h),smallSize=baseSize*.74
+ function launch(x,y,r,k){
+   bloom((x+rand()*.08-.04)*w,y*h,r,k,quiet?900:0)
+   if(quiet)draw(performance.now())
+ }
+ launch(.5,.23,baseSize,0)
+ for(let x of [.2,.8])timers.push(setTimeout(()=>launch(x,.4,smallSize,x<.5?1:2),quiet?0:1000+rand()*400))
+}
+function prepare(){
+ const a=document.createElement('canvas'),b=a.getContext('2d')
+ a.width=500;a.height=155;b.font='152px "Times New Roman",serif';b.textAlign='center';b.fillText('2027',250,128)
+ let data=b.getImageData(0,0,500,155).data
+ points=[]
+ for(let y=0;y<155;y+=2)for(let x=0;x<500;x+=2)if(data[(y*500+x)*4+3]>120){
+   let angle=rand()*tau,r=.3+rand()*.6
+   points.push([x-250,y-78,Math.sin(angle)*r,Math.cos(angle)*r,rand()])
+ }
+}
+function finish(){
+ phase=3;document.getElementById("again").hidden=document.getElementById("openLetter").hidden=false;intro.hidden=count.hidden=skip.hidden=true
+ finale.hidden=footer.hidden=false;year.style.opacity=1
+ words.innerHTML=wishes[3];fade(words);$('openLetter').focus({preventScroll:true})
+}
+function show(now){
+ let t=now-epoch
+ if(phase===1){
+  if(t<5000){
+   let n=5-Math.floor(t/1000)
+   if(stage!==n){stage=n;count.textContent=n;fade(count);bloom((n%2?.18:.82)*w,h*.35,w*.18,n%4,quiet?900:0)}
+   return
+  }
+  phase=2;stage=-1;count.hidden=true;epoch=now;t=0
+  finale.hidden=false;year.style.opacity=0;words.innerHTML=''
+  $('again').hidden=$('openLetter').hidden=true
+  seqTriple()
+ }
+ if(phase!==2)return
+ const p=quiet?1:Math.min(1,t/1750),q=(1-p)**3
+ if(p<1){
+  let scale=Math.min(.0026*w,.0022*h,1.9)
+  g.fillStyle='#ffdc88'
+  for(let [x,y,u,v,f] of points){
+   g.globalAlpha=.45+.55*Math.abs(Math.sin(f*16+t*.005))
+   g.fillRect(w/2+x*scale+q*u*w,h*.43+y*scale+q*v*h,1+f*1.6,1+f*1.6)
+  }
+  g.globalAlpha=1
+ }
+ year.style.opacity=quiet?1:Math.max(0,(p-.86)/.14)
+ let i=Math.floor((t-1750)/2600)
+ if(i>=3){finish();return}
+ if(i>=0&&i!==stage){stage=i;words.innerHTML=wishes[i];fade(words)}
+}
+function startShow(){
+ timers.forEach(clearTimeout);timers=[]
+ if(!points.length&&!quiet)prepare()
+ stage=-1;epoch=performance.now();phase=1
+ intro.hidden=finale.hidden=footer.hidden=true
+ count.hidden=skip.hidden=false;skip.focus({preventScroll:true});draw(epoch)
+}
+$('start').onclick=$('again').onclick=startShow
+skip.onclick=finish
+
+
+let next=0,last=0
+function loop(now){if(now>next){bloom((rand()<.5?.16:.84)*w+(.5-rand())*.25*w,(.13+rand()*.47)*h,Math.min(w*.28,h*.32)*(.5+.5*rand()),Math.floor(rand()*4));next=now+950}
+ if(now-last>32){draw(now);last=now}requestAnimationFrame(loop)}
+resize();onresize=resize;if(quiet)setInterval(()=>{if(phase===1||phase===2)draw(performance.now())},120);else requestAnimationFrame(loop)
+c.onclick=e=>{bloom(e.clientX,e.clientY,Math.min(w*.34,h*.3),Math.floor(rand()*4),quiet?900:0);if(quiet)draw(performance.now())}
+openLetter.onclick=()=>letter.showModal()
+closeLetter.onclick=()=>{letter.close();seqTriple()}
+</script></html>
